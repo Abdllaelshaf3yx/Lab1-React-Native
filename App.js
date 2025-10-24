@@ -14,7 +14,7 @@ export default function App() {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [todos, setTodos] = useState([]);
-  const [filter, setFilter] = useState('all'); // 'all', 'active', 'completed'
+  const [filter, setFilter] = useState('all');
 
   const addTodo = () => {
     if (title.trim()) {
@@ -84,12 +84,12 @@ export default function App() {
     <SafeAreaView style={styles.container}>
       <StatusBar style="auto" />
       
-      {/* Header */}
+
       <View style={styles.header}>
         <Text style={styles.headerText}>TODO APP</Text>
       </View>
 
-      {/* Input Section */}
+
       <View style={styles.inputSection}>
         <TextInput
           style={styles.input}
@@ -109,7 +109,6 @@ export default function App() {
         </TouchableOpacity>
       </View>
 
-      {/* Filter Tabs */}
       <View style={styles.filterTabs}>
         <TouchableOpacity
           style={[
@@ -161,7 +160,6 @@ export default function App() {
         </TouchableOpacity>
       </View>
 
-      {/* Todo List */}
       <FlatList
         data={getFilteredTodos()}
         renderItem={renderTodoItem}
